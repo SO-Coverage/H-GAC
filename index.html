@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>H-GAC Water Quality Overview Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>H-GAC Water Quality Overview Map</h1>
+      <p>Regional monitoring-station overview inspired by the retired WRIM overview map.</p>
+    </div>
+    <div class="buttons">
+      <button data-view="region">Region</button>
+      <button data-view="conroe">Lake Conroe</button>
+      <button data-view="houston">Lake Houston</button>
+      <button data-view="galveston">Galveston Bay</button>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Layers</h2>
+      <label><input type="checkbox" id="showAssessments" checked /> Human Health Effects Index / assessment layer</label>
+      <label><input type="checkbox" id="showStations" checked /> 2024 active monitoring stations by agency</label>
+
+      <h2>Legend</h2>
+      <div class="legend-row"><span class="dot green"></span> Lower concern / supporting</div>
+      <div class="legend-row"><span class="dot yellow"></span> Watch / concern</div>
+      <div class="legend-row"><span class="dot red"></span> Higher concern / impaired</div>
+      <div class="legend-row"><span class="dot gray"></span> Undetermined / no assessment</div>
+      <p class="note">This first version reads public H-GAC ArcGIS layers live where available. Colors are based on the assessment text returned by the service.</p>
+    </aside>
+    <section id="map"></section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/esri-leaflet@3.0.11/dist/esri-leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
